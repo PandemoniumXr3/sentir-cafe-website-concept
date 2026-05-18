@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="SentirCafé — Specialty coffee, homemade brunch, tapas & cocktails in the Soho of Málaga. Pet friendly. Vegan options. Calle Trinidad Grund 10."/>
+  <meta name="keywords" content="specialty coffee Málaga, brunch Málaga, açaí bowl Málaga, matcha Málaga, café Soho Málaga, SentirCafé"/>
+  <title>SentirCafé · Specialty Coffee & Brunch · Málaga</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ================================================================
+       DESIGN TOKENS — edit here to change colours, fonts globally
+    ================================================================ */
+    :root {
+      --cream:    #f5f0ea;
+      --white:    #faf7f3;
+      --beige:    #e4d8c8;
+      --sand:     #b8a690;
+      --espresso: #231508;
+      --roast:    #3a2210;
+      --copper:   #8b5e3c;
+      --copper-lt:#a87352;
+      --sage:     #6b7c5e;
+      --night-bg: #14100c;
+      --footer-bg:#0e0b08;
+
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'DM Sans', system-ui, sans-serif;
+      --ease:  cubic-bezier(.25,.46,.45,.94);
+      --spring:cubic-bezier(.16,1,.3,1);
+      --pad:   clamp(4rem, 9vw, 8rem);
+      --wrap:  min(1200px, 92vw);
+    }
+
+    /* ── Reset ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html  { scroll-behavior: smooth; }
+    body  { background: var(--cream); color: var(--espresso); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+    img   { display: block; max-width: 100%; }
+    a     { color: inherit; text-decoration: none; }
+    ul    { list-style: none; }
+
+    /* ── Helpers ───────────────────────────────────────── */
+    .label { display: block; font-size: .68rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--copper); }
+    .display { font-family: var(--serif); font-weight: 300; line-height: 1.06; }
+    .c { width: var(--wrap); margin-inline: auto; }
+    .r { opacity: 0; transform: translateY(20px); transition: opacity .8s var(--spring), transform .8s var(--spring); }
+    .r.on { opacity: 1; transform: none; }
+
+    /* ================================================================
+       BUTTONS
+    ================================================================ */
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .82rem 1.8rem; font-family: var(--sans); font-size: .72rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; border: 1.5px solid transparent; cursor: pointer; transition: all .3s var(--ease); white-space: nowrap; }
+    .btn-dark { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+    .btn-dark:hover { background: var(--roast); border-color: var(--roast); }
+    .btn-outline { background: transparent; color: var(--espresso); border-color: var(--espresso); }
+    .btn-outline:hover { background: var(--espresso); color: var(--cream); }
+    .btn-ghost { background: transparent; color: var(--cream); border-color: rgba(255,255,255,.5); }
+    .btn-ghost:hover { background: var(--cream); color: var(--espresso); border-color: var(--cream); }
+    .btn-cream { background: var(--cream); color: var(--espresso); border-color: var(--cream); }
+    .btn-cream:hover { background: transparent; color: var(--cream); }
+    .btn-copper { background: var(--copper); color: #fff; border-color: var(--copper); }
+    .btn-copper:hover { background: var(--copper-lt); border-color: var(--copper-lt); }
+    .btn-ta { background: #00aa6c; color: #fff; border-color: #00aa6c; }
+    .btn-ta:hover { background: #009960; border-color: #009960; }
+
+    /* ================================================================
+       NAV
+    ================================================================ */
+    #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 2rem; transition: background .4s, box-shadow .4s; }
+    #nav.scrolled { background: rgba(245,240,234,.96); backdrop-filter: blur(18px); box-shadow: 0 1px 0 var(--beige); }
+    .nav-logo { display: flex; align-items: center; gap: .55rem; font-family: var(--serif); font-size: 1.4rem; font-weight: 400; color: #fff; transition: color .4s; }
+    .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--copper); flex-shrink: 0; }
+    #nav.scrolled .nav-logo { color: var(--espresso); }
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; }
+    .nav-links a { font-size: .72rem; font-weight: 400; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.82); transition: color .3s; }
+    #nav.scrolled .nav-links a { color: var(--espresso); }
+    .nav-links a:hover { color: var(--copper) !important; }
+    .nav-phone { font-size: .72rem; letter-spacing: .06em; color: rgba(255,255,255,.55); transition: color .3s; }
+    #nav.scrolled .nav-phone { color: var(--copper); }
+    .nav-phone:hover { color: var(--copper) !important; }
+    .ham { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .ham span { display: block; width: 22px; height: 1.5px; background: #fff; transition: background .4s; }
+    #nav.scrolled .ham span { background: var(--espresso); }
+    .drawer { display: none; position: fixed; inset: 0; z-index: 200; background: var(--espresso); flex-direction: column; align-items: center; justify-content: center; gap: 2.2rem; }
+    .drawer.open { display: flex; }
+    .drawer a { font-family: var(--serif); font-size: 2.2rem; color: var(--cream); transition: color .3s; }
+    .drawer a:hover { color: var(--copper); }
+    .drawer-x { position: absolute; top: 1.4rem; right: 1.8rem; background: none; border: none; font-size: 1.8rem; color: var(--cream); cursor: pointer; }
+    .drawer-phone { font-size: 1rem !important; font-family: var(--sans) !important; color: var(--copper) !important; }
+
+    /* ================================================================
+       HERO
+    ================================================================ */
+    #hero { position: relative; height: 100svh; min-height: 600px; display: flex; align-items: flex-end; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center 30%; animation: hzoom 22s ease infinite alternate; }
+    @keyframes hzoom { from{transform:scale(1)} to{transform:scale(1.05)} }
+    .hero-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,5,0,.88) 0%, rgba(10,5,0,.3) 45%, rgba(10,5,0,.05) 100%); }
+    .hero-inner { position: relative; z-index: 2; padding: 0 clamp(1.5rem,6vw,5.5rem) clamp(3rem,7vh,5rem); max-width: 760px; }
+    .hero-chip { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.12); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.22); padding: .38rem .9rem; font-size: .67rem; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-bottom: 1.2rem; animation: fup .9s .2s var(--spring) both; }
+    .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: #5cd98e; animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .hero-title { font-family: var(--serif); font-size: clamp(2.8rem,7.2vw,6rem); font-weight: 300; line-height: 1.02; color: #fff; margin-bottom: 1.1rem; animation: fup .9s .4s var(--spring) both; }
+    .hero-title em { font-style: italic; color: #d4b896; }
+    .hero-sub { font-size: clamp(.85rem,1.3vw,.97rem); color: rgba(255,255,255,.65); max-width: 460px; line-height: 1.82; margin-bottom: 2rem; animation: fup .9s .6s var(--spring) both; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; animation: fup .9s .78s var(--spring) both; }
+    @keyframes fup { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    .scroll-hint { position: absolute; bottom: 1.8rem; right: 2rem; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: .45rem; color: rgba(255,255,255,.35); font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; animation: fup .9s 1.2s var(--spring) both; }
+    .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,.3)); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+    /* ================================================================
+       TRUST STRIP
+    ================================================================ */
+    .trust-strip { background: var(--espresso); padding: .9rem 0; overflow: hidden; white-space: nowrap; }
+    .trust-track { display: inline-flex; gap: 2.5rem; animation: scroll 30s linear infinite; }
+    .trust-track span { font-size: .7rem; font-weight: 400; letter-spacing: .17em; text-transform: uppercase; color: var(--sand); }
+    .trust-track .sep { color: var(--copper); }
+    @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ================================================================
+       EXPERIENCE
+    ================================================================ */
+    #experience { padding: var(--pad) 0; background: var(--white); }
+    .exp-header { text-align: center; margin-bottom: 5rem; }
+    .exp-header .display { font-size: clamp(2.3rem,5vw,4rem); margin-top: .7rem; }
+    .exp-header p { font-size: .92rem; color: var(--sand); max-width: 520px; margin: 1.2rem auto 0; line-height: 1.8; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem,6vw,5rem); align-items: center; margin-bottom: 5rem; }
+    .split.rev { direction: rtl; }
+    .split.rev > * { direction: ltr; }
+    .split-img { aspect-ratio: 4/5; overflow: hidden; border-radius: 4px; box-shadow: 0 8px 40px rgba(0,0,0,.1); }
+    .split-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .9s var(--ease); }
+    .split-img:hover img { transform: scale(1.04); }
+    .split-num { font-family: var(--serif); font-size: 4.5rem; font-weight: 300; color: var(--beige); line-height: 1; margin-bottom: -.3rem; }
+    .split-title { font-family: var(--serif); font-size: clamp(1.7rem,3vw,2.4rem); font-weight: 300; margin-bottom: 1rem; }
+    .split-text p { font-size: .9rem; color: #5c4e40; line-height: 1.85; max-width: 400px; }
+    /* Remote work strip */
+    .work-strip { background: var(--cream); border: 1.5px solid var(--beige); padding: 2rem 2.5rem; border-radius: 4px; margin-bottom: 5rem; display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; }
+    .work-strip-body { flex: 1; min-width: 200px; }
+    .work-strip-body h4 { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; margin-bottom: .4rem; }
+    .work-strip-body p { font-size: .87rem; color: var(--sand); line-height: 1.75; }
+    .work-strip-img { flex: 0 0 260px; aspect-ratio: 16/9; overflow: hidden; border-radius: 4px; }
+    .work-strip-img img { width: 100%; height: 100%; object-fit: cover; }
+    /* Feat cards */
+    .feats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5px; background: var(--beige); border: 1.5px solid var(--beige); }
+    .feat { background: var(--white); padding: 2rem 1.6rem; transition: background .3s; }
+    .feat:hover { background: var(--cream); }
+    .feat-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: .9rem; margin-bottom: .9rem; color: var(--copper); font-weight: 500; font-family: var(--serif); }
+    .feat-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 400; margin-bottom: .4rem; }
+    .feat-desc { font-size: .8rem; color: var(--sand); line-height: 1.7; }
+
+    /* ================================================================
+       MENU
+    ================================================================ */
+    #menu { padding: var(--pad) 0; background: var(--cream); }
+    .menu-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.2rem; }
+    .menu-top .display { font-size: clamp(2.3rem,5vw,3.6rem); }
+    .tabs { display: flex; border: 1.5px solid var(--beige); flex-wrap: wrap; }
+    .tab { padding: .55rem 1.2rem; font-family: var(--sans); font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; background: transparent; border: none; color: var(--sand); cursor: pointer; transition: all .28s; }
+    .tab:hover, .tab.active { background: var(--espresso); color: var(--cream); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .msec { margin-bottom: 2.2rem; }
+    .msec-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; padding-bottom: .6rem; border-bottom: 1.5px solid var(--beige); margin-bottom: .9rem; }
+    .mitems { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .mi { display: flex; justify-content: space-between; align-items: flex-start; padding: .72rem .9rem; border-bottom: 1px solid var(--beige); transition: background .2s; }
+    .mi:hover { background: var(--white); }
+    .mi-left { flex: 1; padding-right: .8rem; }
+    .mi-name { font-size: .88rem; font-weight: 400; color: var(--espresso); }
+    .mi-desc { font-size: .74rem; color: var(--sand); line-height: 1.5; margin-top: .12rem; }
+    .mi-badge { display: inline-block; font-size: .58rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; background: var(--sage); color: #fff; padding: .1rem .4rem; margin-left: .35rem; border-radius: 2px; vertical-align: middle; }
+    .mi-badge.fav { background: var(--copper); }
+    .mi-price { font-family: var(--serif); font-size: .98rem; color: var(--copper); white-space: nowrap; flex-shrink: 0; padding-top: .1rem; }
+    .menu-note { font-size: .76rem; color: var(--sand); margin-top: 1rem; padding: .9rem 1.1rem; background: var(--white); border-left: 3px solid var(--copper); line-height: 1.75; }
+
+    /* ================================================================
+       NIGHT SECTION
+    ================================================================ */
+    #night { padding: var(--pad) 0; background: var(--night-bg); }
+    .night-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem,6vw,5rem); align-items: center; margin-bottom: 4rem; }
+    .night-text .label { color: var(--sand); }
+    .night-title { font-family: var(--serif); font-size: clamp(2.2rem,5vw,3.8rem); font-weight: 300; color: var(--cream); margin: .7rem 0 1.4rem; line-height: 1.06; }
+    .night-title em { font-style: italic; color: #c9a07a; }
+    .night-text p { font-size: .9rem; color: rgba(255,255,255,.58); line-height: 1.85; }
+    .night-note { font-size: .7rem; color: rgba(255,255,255,.25); border: 1px solid rgba(255,255,255,.08); padding: .55rem .9rem; margin-top: 1.2rem; line-height: 1.65; }
+    .night-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+    .nphoto { overflow: hidden; border-radius: 3px; }
+    .nphoto:first-child { grid-column: 1/-1; aspect-ratio: 16/8; }
+    .nphoto:not(:first-child) { aspect-ratio: 1/1; }
+    .nphoto img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+    .nphoto:hover img { transform: scale(1.04); }
+    .night-cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 2px; background: rgba(255,255,255,.06); }
+    .ncard { background: rgba(255,255,255,.04); padding: 1.6rem 1.4rem; transition: background .3s; }
+    .ncard:hover { background: rgba(255,255,255,.08); }
+    .ncard-title { font-family: var(--serif); font-size: 1.15rem; color: var(--cream); margin-bottom: .5rem; font-weight: 400; }
+    .ncard-items { margin-top: .6rem; }
+    .ncard-item { display: flex; justify-content: space-between; font-size: .8rem; padding: .28rem 0; border-bottom: 1px solid rgba(255,255,255,.06); color: rgba(255,255,255,.6); }
+    .ncard-price { color: var(--sand); font-family: var(--serif); font-size: .9rem; }
+
+    /* ================================================================
+       GALLERY
+    ================================================================ */
+    #gallery { padding: var(--pad) 0; background: var(--espresso); }
+    .gal-header { text-align: center; margin-bottom: 3.5rem; }
+    .gal-header .label { color: var(--sand); }
+    .gal-header .display { font-size: clamp(2.3rem,5vw,3.8rem); color: var(--cream); margin-top: .7rem; }
+    .masonry { column-count: 4; column-gap: 4px; }
+    .gi { break-inside: avoid; margin-bottom: 4px; overflow: hidden; border-radius: 3px; cursor: pointer; }
+    .gi img { display: block; width: 100%; height: auto; filter: brightness(.83); transition: transform .65s var(--ease), filter .65s; }
+    .gi:hover img { transform: scale(1.04); filter: brightness(1); }
+
+    /* ================================================================
+       ABOUT
+    ================================================================ */
+    #about { padding: var(--pad) 0; background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem,6vw,5rem); align-items: center; }
+    .about-imgs { position: relative; }
+    .about-main { aspect-ratio: 3/4; overflow: hidden; border-radius: 4px; box-shadow: 0 12px 50px rgba(0,0,0,.12); }
+    .about-main img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .about-accent { position: absolute; width: 52%; aspect-ratio: 1/1; overflow: hidden; border-radius: 4px; bottom: -2rem; right: -2rem; border: 6px solid var(--white); box-shadow: 0 8px 30px rgba(0,0,0,.1); }
+    .about-accent img { width: 100%; height: 100%; object-fit: cover; }
+    .about-text .display { font-size: clamp(2rem,4vw,3.3rem); margin-bottom: 1.6rem; }
+    .about-text p { font-size: .9rem; color: #5c4e40; line-height: 1.88; margin-bottom: 1.2rem; }
+    blockquote.pull { font-family: var(--serif); font-size: clamp(1.05rem,1.8vw,1.35rem); font-style: italic; color: var(--copper); line-height: 1.45; border-left: 3px solid var(--copper); padding-left: 1.3rem; margin: 1.8rem 0; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-top: 2.2rem; padding-top: 2.2rem; border-top: 1px solid var(--beige); }
+    .stat-n { font-family: var(--serif); font-size: 2.3rem; font-weight: 300; line-height: 1; }
+    .stat-l { font-size: .7rem; color: var(--sand); letter-spacing: .1em; text-transform: uppercase; margin-top: .2rem; }
+
+    /* ================================================================
+       TRIPADVISOR
+    ================================================================ */
+    #reviews { padding: var(--pad) 0; background: var(--cream); }
+    .reviews-inner { max-width: 780px; margin-inline: auto; text-align: center; }
+    .reviews-inner .display { font-size: clamp(2rem,4vw,3.2rem); margin: .7rem 0 1rem; }
+    .reviews-inner > p { font-size: .9rem; color: var(--sand); line-height: 1.8; margin-bottom: 2.5rem; font-style: italic; }
+    .ta-card { background: var(--white); border: 1.5px solid var(--beige); padding: 2rem 2.5rem; display: flex; align-items: center; gap: 2rem; text-align: left; margin-bottom: 1.8rem; box-shadow: 0 4px 24px rgba(0,0,0,.05); }
+    .ta-owl { font-size: 2.8rem; flex-shrink: 0; }
+    .ta-info { flex: 1; }
+    .ta-name { font-family: var(--serif); font-size: 1.4rem; font-weight: 400; margin-bottom: .3rem; }
+    .ta-stars { display: flex; gap: .18rem; margin-bottom: .5rem; }
+    .ta-star { width: 16px; height: 16px; background: #00aa6c; clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+    .ta-sub { font-size: .8rem; color: var(--sand); line-height: 1.65; }
+    .ta-sub a { color: var(--copper); }
+    .ta-sub a:hover { text-decoration: underline; }
+    .ta-actions { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; }
+
+    /* ================================================================
+       LOCATION
+    ================================================================ */
+    #location { padding: var(--pad) 0; background: var(--white); }
+    .loc-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(2.5rem,6vw,5rem); align-items: start; }
+    .loc-info .display { font-size: clamp(2rem,4vw,3.2rem); margin: .7rem 0 2rem; }
+    .iblock { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--beige); }
+    .iblock:last-of-type { border-bottom: none; }
+    .ilabel { font-size: .65rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--copper); margin-bottom: .4rem; }
+    .ival { font-size: .88rem; line-height: 1.8; }
+    .ival a { color: var(--copper); }
+    .ival a:hover { text-decoration: underline; }
+    .loc-btns { display: flex; flex-direction: column; gap: .8rem; margin-top: 1.8rem; }
+    .map-wrap { overflow: hidden; border-radius: 4px; aspect-ratio: 4/3; border: 1.5px solid var(--beige); box-shadow: 0 4px 24px rgba(0,0,0,.07); }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ================================================================
+       NEWSLETTER
+    ================================================================ */
+    .nl { background: var(--roast); padding: 5rem 0; text-align: center; }
+    .nl .label { color: var(--sand); margin-bottom: .8rem; }
+    .nl .display { font-size: clamp(1.9rem,4.5vw,3.3rem); color: var(--cream); margin-bottom: .8rem; }
+    .nl > .c > p { color: rgba(255,255,255,.5); font-size: .88rem; margin-bottom: 2rem; }
+    .nl-form { display: flex; max-width: 440px; margin-inline: auto; border: 1.5px solid rgba(255,255,255,.18); }
+    .nl-input { flex: 1; padding: .9rem 1.2rem; background: transparent; border: none; color: var(--cream); font-family: var(--sans); font-size: .85rem; outline: none; }
+    .nl-input::placeholder { color: rgba(255,255,255,.28); }
+    .nl-btn { padding: .9rem 1.6rem; background: var(--copper); color: #fff; border: none; cursor: pointer; font-family: var(--sans); font-size: .68rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; transition: background .3s; }
+    .nl-btn:hover { background: var(--copper-lt); }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    footer { background: var(--footer-bg); color: rgba(255,255,255,.48); padding: 3.5rem 0 2rem; }
+    .foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.2rem; padding-bottom: 2.2rem; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .fbrand { font-family: var(--serif); font-size: 1.6rem; color: var(--cream); margin-bottom: .6rem; }
+    .ftag { font-size: .78rem; line-height: 1.75; margin-bottom: 1.2rem; max-width: 220px; }
+    .socs { display: flex; gap: .7rem; }
+    .soc { width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; font-size: .68rem; color: rgba(255,255,255,.42); transition: all .3s; border-radius: 2px; }
+    .soc:hover { border-color: var(--copper); color: var(--copper); }
+    .fttl { font-size: .65rem; font-weight: 500; letter-spacing: .17em; text-transform: uppercase; color: var(--cream); margin-bottom: .9rem; }
+    .fc ul { display: flex; flex-direction: column; gap: .5rem; }
+    .fc ul a { font-size: .78rem; transition: color .3s; }
+    .fc ul a:hover { color: var(--copper); }
+    .hr { display: flex; justify-content: space-between; font-size: .76rem; margin-bottom: .28rem; }
+    .hr span:first-child { color: var(--cream); }
+    .fbot { display: flex; justify-content: space-between; align-items: center; padding-top: 1.6rem; font-size: .7rem; flex-wrap: wrap; gap: .8rem; }
+    .fbot a { transition: color .3s; }
+    .fbot a:hover { color: var(--copper); }
+
+    /* ================================================================
+       LIGHTBOX
+    ================================================================ */
+    .lb { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.93); z-index: 300; align-items: center; justify-content: center; padding: 2rem; }
+    .lb.open { display: flex; }
+    #lbImg { max-width: 88vw; max-height: 84vh; object-fit: contain; width: auto; height: auto; border-radius: 3px; }
+    .lb-x { position: absolute; top: 1.4rem; right: 1.8rem; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; opacity: .7; transition: opacity .2s; }
+    .lb-x:hover { opacity: 1; }
+    .lb-btn { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,.4); font-size: 2.2rem; cursor: pointer; padding: 0 1.3rem; transition: color .3s; }
+    .lb-btn:hover { color: #fff; }
+    #lbPrev { left: 0; } #lbNext { right: 0; }
+
+    /* Back to top */
+    #bTop { position: fixed; bottom: 1.8rem; right: 1.8rem; width: 40px; height: 40px; background: var(--espresso); color: var(--cream); border: none; cursor: pointer; font-size: 1rem; border-radius: 2px; opacity: 0; transform: translateY(10px); transition: all .4s; z-index: 50; }
+    #bTop.show { opacity: 1; transform: none; }
+    #bTop:hover { background: var(--copper); }
+
+    /* ================================================================
+       RESPONSIVE
+    ================================================================ */
+    @media (max-width: 1024px) {
+      .feats { grid-template-columns: repeat(2,1fr); }
+      .mitems { grid-template-columns: 1fr; }
+      .masonry { column-count: 3; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .night-cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-phone { display: none; }
+      .ham { display: flex; }
+      .split, .about-grid, .loc-grid, .night-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .split.rev { direction: ltr; }
+      .about-accent { display: none; }
+      .masonry { column-count: 2; }
+      .foot-grid { grid-template-columns: 1fr; }
+      .feats { grid-template-columns: 1fr; }
+      .menu-top { flex-direction: column; align-items: flex-start; }
+      .ta-card { flex-direction: column; text-align: center; }
+      .ta-stars { justify-content: center; }
+      .work-strip { flex-direction: column; }
+      .work-strip-img { width: 100%; flex: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-dot"></span>
+    SentirCafé
+  </a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#night">Evening</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#location">Visit</a></li>
+  </ul>
+  <a href="tel:+34624339551" class="nav-phone">+34 624 33 95 51</a>
+  <button class="ham" id="ham" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="drawer" id="drawer">
+  <button class="drawer-x" id="dX">✕</button>
+  <a href="#experience">Experience</a>
+  <a href="#menu">Menu</a>
+  <a href="#night">Evening</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#about">About</a>
+  <a href="#location">Visit</a>
+  <a href="tel:+34624339551" class="drawer-phone">+34 624 33 95 51</a>
+</div>
+
+
+<!-- HERO — barista in Sentir apron holding latte (warm, personal, branded) -->
+<section id="hero">
+  <div class="hero-bg" style="background-image: url('images/hero.jpg')"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-inner c">
+    <div class="hero-chip"><span class="chip-dot"></span>Open today · Mon–Sat 9:30–18:00 · Sun 9:30–15:00</div>
+    <h1 class="hero-title">Specialty Coffee<br/>&amp; Brunch in<br/><em>Soho Málaga.</em></h1>
+    <p class="hero-sub">A warm place for coffee, brunch, tapas and good conversations.<br/>Café de especialidad en el corazón del Soho.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn btn-cream">View Menu</a>
+      <a href="#location" class="btn btn-ghost">Visit Us</a>
+      <a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d26359825-Reviews-Sentir_Cafe-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" class="btn btn-ta">TripAdvisor</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+
+<!-- TRUST STRIP -->
+<div class="trust-strip" aria-hidden="true">
+  <div class="trust-track">
+    <span>Specialty Coffee</span><span class="sep">·</span>
+    <span>100% Arabica · Etiopía</span><span class="sep">·</span>
+    <span>Homemade Brunch</span><span class="sep">·</span>
+    <span>Açaí Bowls</span><span class="sep">·</span>
+    <span>Matcha &amp; Chai</span><span class="sep">·</span>
+    <span>Vegan Friendly</span><span class="sep">·</span>
+    <span>Pet Friendly</span><span class="sep">·</span>
+    <span>Tapas &amp; Cocktails</span><span class="sep">·</span>
+    <span>Soho de Málaga · Trinidad Grund 10</span><span class="sep">·</span>
+    <span>Specialty Coffee</span><span class="sep">·</span>
+    <span>100% Arabica · Etiopía</span><span class="sep">·</span>
+    <span>Homemade Brunch</span><span class="sep">·</span>
+    <span>Açaí Bowls</span><span class="sep">·</span>
+    <span>Matcha &amp; Chai</span><span class="sep">·</span>
+    <span>Vegan Friendly</span><span class="sep">·</span>
+    <span>Pet Friendly</span><span class="sep">·</span>
+    <span>Tapas &amp; Cocktails</span><span class="sep">·</span>
+    <span>Soho de Málaga · Trinidad Grund 10</span><span class="sep">·</span>
+  </div>
+</div>
+
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="c">
+    <div class="exp-header r">
+      <span class="label">Why SentirCafé</span>
+      <h2 class="display">More than a café.<br/><em>A feeling.</em></h2>
+      <p>Sentir Café quiere que tengas una experiencia única en tu visita a Málaga — en tus mañanas y tus tardes por el Soho.</p>
+    </div>
+
+    <!-- Split 1: matcha pour — craft, quality -->
+    <div class="split r">
+      <div class="split-img">
+        <img src="images/exp1.jpg" alt="Barista pouring ceremonial matcha latte at SentirCafé" loading="lazy"/>
+      </div>
+      <div class="split-text">
+        <div class="split-num">01</div>
+        <h3 class="split-title">Specialty<br/>Coffee</h3>
+        <p>We use 100% Arabica single-origin beans from Ethiopia, pulled with precision and poured with care. Flat whites, matcha, chai, hojicha, iced espresso tonic — every cup made with intention. Plant-based milks always available.</p>
+      </div>
+    </div>
+
+    <!-- Split 2: açaí bowl — beautiful, clean -->
+    <div class="split rev r">
+      <div class="split-img">
+        <img src="images/exp2.jpg" alt="Fresh açaí bowl with banana, strawberries, blueberries and coconut" loading="lazy"/>
+      </div>
+      <div class="split-text">
+        <div class="split-num">02</div>
+        <h3 class="split-title">Homemade<br/>Brunch</h3>
+        <p>From açaí bowls and yogurt bowls to salmon toasts and the full Sentir Breakfast — everything is made fresh daily with quality, seasonal ingredients. Gluten-free and vegan options every day.</p>
+      </div>
+    </div>
+
+    <!-- Remote work strip -->
+    <div class="work-strip r">
+      <div class="work-strip-body">
+        <h4>A great place to work remotely</h4>
+        <p>Good coffee, fast WiFi, power outlets and a calm atmosphere. Whether you are a digital nomad, a freelancer or just need a quiet morning with your laptop — you are welcome here. Stay as long as you like.</p>
+      </div>
+      <div class="work-strip-img">
+        <img src="images/work.jpg" alt="Calm SentirCafé interior — ideal for remote working" loading="lazy"/>
+      </div>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="feats r">
+      <div class="feat">
+        <div class="feat-icon">☕</div>
+        <h4 class="feat-title">Specialty Coffee</h4>
+        <p class="feat-desc">100% Arabica, Ethiopia origin. Expert baristas. Plant-based milks available.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🌱</div>
+        <h4 class="feat-title">Vegan &amp; Fresh</h4>
+        <p class="feat-desc">Plant-based milks, vegan cakes, açaí bowls. Clearly labelled on the menu.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">🐶</div>
+        <h4 class="feat-title">Pet Friendly</h4>
+        <p class="feat-desc">Dogs welcome on our sunny street terrace in the heart of Soho Málaga.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon">📍</div>
+        <h4 class="feat-title">Soho de Málaga</h4>
+        <p class="feat-desc">Calle Trinidad Grund 10 — right in the creative heart of the city.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MENU -->
+<section id="menu">
+  <div class="c">
+    <div class="menu-top">
+      <div>
+        <span class="label">Mon–Sat 9:30–18:00 · Sun 9:30–15:00</span>
+        <h2 class="display" style="margin-top:.6rem">Our Menu</h2>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="coffee" role="tab">Coffee</button>
+        <button class="tab" data-tab="infusions" role="tab">Infusions</button>
+        <button class="tab" data-tab="brunch" role="tab">Brunch</button>
+        <button class="tab" data-tab="bowls" role="tab">Bowls</button>
+        <button class="tab" data-tab="sweet" role="tab">Sweet</button>
+        <button class="tab" data-tab="drinks" role="tab">Drinks</button>
+      </div>
+    </div>
+
+    <!-- COFFEE -->
+    <div class="panel active r" id="tab-coffee">
+      <div class="msec">
+        <div class="msec-title">Specialty Coffee</div>
+        <div class="mitems">
+          <div class="mi"><div class="mi-left"><div class="mi-name">Espresso</div></div><div class="mi-price">€1.80</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Americano Batch Brew</div></div><div class="mi-price">€2.40</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Cortado</div><div class="mi-desc">Espresso with a touch of steamed milk</div></div><div class="mi-price">€2.60</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Cappuccino</div></div><div class="mi-price">€3.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Café Latte</div></div><div class="mi-price">€3.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Flat White <span class="mi-badge fav">Signature</span></div><div class="mi-desc">Double ristretto with silky steamed milk</div></div><div class="mi-price">€3.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Flavoured Latte</div><div class="mi-desc">Caramel · Salted Caramel · Dulce de Leche · Mocha · Vanilla</div></div><div class="mi-price">€3.60</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Latte with Condensed Milk</div></div><div class="mi-price">€4.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Baileys Latte</div></div><div class="mi-price">€5.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Latte Macchiato / XL</div></div><div class="mi-price">€4.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Ice Espresso Tonic</div></div><div class="mi-price">€5.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Ice Americano Naranja</div></div><div class="mi-price">€5.00</div></div>
+        </div>
+        <div class="menu-note">XL + add ice +€1.00 &nbsp;·&nbsp; Plant-based milk +€0.30 &nbsp;·&nbsp; Extra shot +€0.60</div>
+      </div>
+    </div>
+
+    <!-- INFUSIONS -->
+    <div class="panel r" id="tab-infusions">
+      <div class="msec">
+        <div class="msec-title">Infusions &amp; Specials</div>
+        <div class="mitems">
+          <div class="mi"><div class="mi-left"><div class="mi-name">Matcha Latte <span class="mi-badge">Vegan</span></div><div class="mi-desc">Premium ceremonial grade with steamed milk</div></div><div class="mi-price">€3.60</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Chai Latte</div><div class="mi-desc">Spiced chai with steamed milk</div></div><div class="mi-price">€3.60</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Hojicha Latte</div><div class="mi-desc">Roasted green tea with steamed milk</div></div><div class="mi-price">€3.60</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Matcha / Chai / Hojicha with water</div></div><div class="mi-price">€3.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Teas</div><div class="mi-desc">English · Red · Green · Black · Mint</div></div><div class="mi-price">€2.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Theine-free Teas</div><div class="mi-desc">Chamomile · Pineapple · Citrus</div></div><div class="mi-price">€2.00</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRUNCH -->
+    <div class="panel r" id="tab-brunch">
+      <div class="msec">
+        <div class="msec-title">Signatures</div>
+        <div class="mitems">
+          <div class="mi"><div class="mi-left"><div class="mi-name">Sentir Breakfast <span class="mi-badge">Full</span></div><div class="mi-desc">Toast, fresh avocado, scrambled eggs ×2, sundried tomato &amp; rocket</div></div><div class="mi-price">€12.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Chef Salmon <span class="mi-badge fav">Customer Fav</span></div><div class="mi-desc">Cream cheese, smoked salmon, radish &amp; chives on toast</div></div><div class="mi-price">€10.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Famous Salmon</div><div class="mi-desc">Fresh avocado, smoked salmon, radish, thyme &amp; true salt</div></div><div class="mi-price">€10.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Spanish Breakfast <span class="mi-badge">Set</span></div><div class="mi-desc">Serrano ham, manchego, tomato + mango juice, coffee &amp; cookie</div></div><div class="mi-price">€16.00</div></div>
+        </div>
+      </div>
+      <div class="msec">
+        <div class="msec-title">Toasts &amp; More</div>
+        <div class="mitems">
+          <div class="mi"><div class="mi-left"><div class="mi-name">Toast + 2 Eggs</div><div class="mi-desc">Scrambled or fried. Add avocado +€2</div></div><div class="mi-price">€8.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Toast Serrano Ham</div><div class="mi-desc">Serrano ham, tomato, fresh avocado &amp; true salt</div></div><div class="mi-price">€9.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Avocado &amp; White Cheese Toast</div><div class="mi-desc">Fresh avocado, white cheese, tomato &amp; true salt</div></div><div class="mi-price">€8.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Avocado &amp; Rocket Toast <span class="mi-badge">Vegan</span></div><div class="mi-desc">Fresh avocado, tomato, rocket &amp; olive oil</div></div><div class="mi-price">€8.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Caprese Sandwich</div><div class="mi-desc">Tomato, fresh cheese, basil &amp; olive oil</div></div><div class="mi-price">€7.00</div></div>
+        </div>
+        <div class="menu-note">Add scrambled or fried egg to any option +€1.50</div>
+      </div>
+    </div>
+
+    <!-- BOWLS -->
+    <div class="panel r" id="tab-bowls">
+      <div class="msec">
+        <div class="msec-title">Bowls</div>
+        <div class="mitems">
+          <div class="mi"><div class="mi-left"><div class="mi-name">Açaí Bowl <span class="mi-badge">Vegan</span></div><div class="mi-desc">Frozen açaí, 3 seasonal fruits, granola &amp; coconut · Add peanut butter +€1</div></div><div class="mi-price">€10.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Yogurt Bowl</div><div class="mi-desc">3 seasonal fruits, granola &amp; honey</div></div><div class="mi-price">€8.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Matcha Bowl <span class="mi-badge">Vegan</span></div><div class="mi-desc">Matcha base, 3 seasonal fruits &amp; honey</div></div><div class="mi-price">€8.50</div></div>
+        </div>
+      </div>
+      <div class="msec">
+        <div class="msec-title">Healthy Smoothies</div>
+        <div class="mitems">
+          <div class="mi"><div class="mi-left"><div class="mi-name">Boost</div><div class="mi-desc">Mango, banana &amp; pineapple</div></div><div class="mi-price">€5.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Detox</div><div class="mi-desc">Apple, celery, kale &amp; spinach</div></div><div class="mi-price">€5.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Energize</div><div class="mi-desc">Banana &amp; strawberry</div></div><div class="mi-price">€5.50</div></div>
+        </div>
+        <div class="menu-note">Add protein powder +€1.50</div>
+      </div>
+    </div>
+
+    <!-- SWEET -->
+    <div class="panel r" id="tab-sweet">
+      <div class="msec">
+        <div class="msec-title">Pastries &amp; Cakes</div>
+        <div class="mitems">
+          <div class="mi"><div class="mi-left"><div class="mi-name">Sponge Cake <span class="mi-badge">Vegan</span></div><div class="mi-desc">Banana &amp; coconut · Cacao · Lemon &amp; blueberry · Pistacho &amp; orange</div></div><div class="mi-price">€5.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Cheesecake <span class="mi-badge">Gluten-free</span></div><div class="mi-desc">Homemade Basque-style, burnt top, creamy centre. Fresh daily.</div></div><div class="mi-price">€5.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Lemon Pie</div></div><div class="mi-price">€5.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Plain Croissant</div></div><div class="mi-price">€2.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Chocolate Croissant</div></div><div class="mi-price">€3.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Pistacho Croissant</div></div><div class="mi-price">€3.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Cookie</div><div class="mi-desc">White choc &amp; raspberry · Three chocolate</div></div><div class="mi-price">€2.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Muffin</div><div class="mi-desc">Blueberry &amp; cheese · Three chocolate</div></div><div class="mi-price">€3.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Cinnamon Roll XL</div></div><div class="mi-price">€4.00</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="panel r" id="tab-drinks">
+      <div class="msec">
+        <div class="msec-title">Cold Drinks</div>
+        <div class="mitems">
+          <div class="mi"><div class="mi-left"><div class="mi-name">Filtered Water</div><div class="mi-desc">Still · Available to go</div></div><div class="mi-price">€2.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Filtered Sparkling Water</div></div><div class="mi-price">€2.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Soft Drinks</div></div><div class="mi-price">€3.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Fresh Orange Juice</div></div><div class="mi-price">€3.00</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Mango &amp; Apple Juice</div></div><div class="mi-price">€3.50</div></div>
+          <div class="mi"><div class="mi-left"><div class="mi-name">Natural Orange Juice</div></div><div class="mi-price">€3.50</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- NIGHT / EVENING
+     NOTE FOR OWNER: Please confirm exact tapas & cocktails hours before publishing.
+     Currently shown as Mon-Sat from 18:00 based on available information. -->
+<section id="night">
+  <div class="c">
+    <div class="night-inner">
+      <div class="night-text r">
+        <span class="label">From coffee mornings to evening drinks</span>
+        <h2 class="night-title">Tapas &amp;<br/><em>Cocktails</em></h2>
+        <p>When the sun sets over the Soho, Sentir keeps going. Same warm space, different energy — creative tapas, local wines, fresh cocktails and good company until midnight.</p>
+        <p style="margin-top:.9rem">Mon – Sat from 18:00 · Kitchen until 23:30</p>
+        <div class="night-note">Night hours: please confirm with owner before publishing. Currently shown as Mon–Sat 18:00–00:00.</div>
+        <div style="margin-top:1.8rem">
+          <a href="tel:+34624339551" class="btn btn-copper" style="display:inline-flex">Call to Reserve</a>
+        </div>
+      </div>
+      <div class="night-photos r">
+        <div class="nphoto"><img src="images/night1.jpg" alt="Fresh seafood tapas at SentirCafé" loading="lazy"/></div>
+        <div class="nphoto"><img src="images/night2.jpg" alt="Strawberry cocktail at SentirCafé" loading="lazy"/></div>
+        <div class="nphoto"><img src="images/night3.jpg" alt="Wine and beer selection at SentirCafé" loading="lazy"/></div>
+      </div>
+    </div>
+    <div class="night-cards r">
+      <div class="ncard">
+        <div class="ncard-title">Beer</div>
+        <div class="ncard-items">
+          <div class="ncard-item"><span>Small draft beer</span><span class="ncard-price">€2.50</span></div>
+          <div class="ncard-item"><span>Medium draft beer</span><span class="ncard-price">€3.50</span></div>
+          <div class="ncard-item"><span>Pint</span><span class="ncard-price">€4.50</span></div>
+          <div class="ncard-item"><span>Non-alcoholic</span><span class="ncard-price">€3.00</span></div>
+          <div class="ncard-item"><span>Estrella Galicia</span><span class="ncard-price">€3.00</span></div>
+          <div class="ncard-item"><span>Alhambra 1925</span><span class="ncard-price">€3.00</span></div>
+        </div>
+      </div>
+      <div class="ncard">
+        <div class="ncard-title">Wine &amp; Cocktails</div>
+        <div class="ncard-items">
+          <div class="ncard-item"><span>Summer red wine</span><span class="ncard-price">€4.00</span></div>
+          <div class="ncard-item"><span>White / rosé / red / cava</span><span class="ncard-price">€3.50</span></div>
+          <div class="ncard-item"><span>Miami Mimosa (Cava &amp; OJ)</span><span class="ncard-price">€7.00</span></div>
+          <div class="ncard-item"><span>Aperol Spritz</span><span class="ncard-price">€7.00</span></div>
+          <div class="ncard-item"><span>Vermouth Sentir</span><span class="ncard-price">€4.50</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- GALLERY — 12 curated photos, no duplicates -->
+<section id="gallery">
+  <div class="c">
+    <div class="gal-header r">
+      <span class="label">Moments at Sentir</span>
+      <h2 class="display">The Atmosphere</h2>
+    </div>
+    <div class="masonry" id="galGrid">
+      <div class="gi" data-i="0"><img src="images/gal1.jpg"  alt="SentirCafé bar interior with menu board" loading="lazy"/></div>
+      <div class="gi" data-i="1"><img src="images/gal2.jpg"  alt="But first coffee neon sign at SentirCafé" loading="lazy"/></div>
+      <div class="gi" data-i="2"><img src="images/gal3.jpg"  alt="Iced coffee to-go in Sentir branded cup" loading="lazy"/></div>
+      <div class="gi" data-i="3"><img src="images/gal4.jpg"  alt="Croissants and coffees on the terrace" loading="lazy"/></div>
+      <div class="gi" data-i="4"><img src="images/gal5.jpg"  alt="SentirCafé exterior, Soho Málaga" loading="lazy"/></div>
+      <div class="gi" data-i="5"><img src="images/gal6.jpg"  alt="The SentirCafé team in the café" loading="lazy"/></div>
+      <div class="gi" data-i="6"><img src="images/gal7.jpg"  alt="Iced matcha latte with layers" loading="lazy"/></div>
+      <div class="gi" data-i="7"><img src="images/gal8.jpg"  alt="Two cappuccinos with latte art" loading="lazy"/></div>
+      <div class="gi" data-i="8"><img src="images/gal9.jpg"  alt="Fresh açaí bowl with seasonal fruits" loading="lazy"/></div>
+      <div class="gi" data-i="9"><img src="images/gal10.jpg" alt="Iced coffees on the terrace table" loading="lazy"/></div>
+      <div class="gi" data-i="10"><img src="images/gal11.jpg" alt="Homemade cheesecake with latte" loading="lazy"/></div>
+      <div class="gi" data-i="11"><img src="images/gal12.jpg" alt="Salmon toast top-down view" loading="lazy"/></div>
+    </div>
+    <div style="text-align:center; margin-top:3rem" class="r">
+      <span class="label" style="color:var(--sand); margin-bottom:.8rem">Follow us for daily specials</span>
+      <br/><br/>
+      <a href="https://www.instagram.com/sentircafe.es" target="_blank" rel="noopener" class="btn btn-dark">View on Instagram</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ABOUT / STORY — owners in aprons + cappuccino accent -->
+<section id="about">
+  <div class="c">
+    <div class="about-grid">
+      <div class="about-imgs r">
+        <div class="about-main">
+          <img src="images/about_main.jpg" alt="The SentirCafé team — Martini, Daii and Laz" loading="lazy"/>
+        </div>
+        <div class="about-accent">
+          <img src="images/about_accent.jpg" alt="Cappuccino with latte art detail" loading="lazy"/>
+        </div>
+      </div>
+      <div class="r">
+        <span class="label">Nuestra Historia</span>
+        <h2 class="display" style="font-size:clamp(2rem,4vw,3.3rem); margin-top:.7rem; margin-bottom:1.6rem">Born in the<br/>Soho of<br/><em>Málaga.</em></h2>
+        <p>Sentir Café nació en el Soho de Málaga con ganas de compartir buen café, buena comida y momentos que se disfrutan. We believe in local produce, in things made with care, and that there is always time for a coffee with friends.</p>
+        <p>We opened our doors at Calle Trinidad Grund 10 to create a space that feels like home — for tourists discovering Málaga, for remote workers who need a calm morning, and for locals who come back every day.</p>
+        <blockquote class="pull">"Sentir es más que café."</blockquote>
+        <div class="stats">
+          <div><div class="stat-n">2</div><div class="stat-l">Concepts in One</div></div>
+          <div><div class="stat-n">100%</div><div class="stat-l">Arabica Origin</div></div>
+          <div><div class="stat-n">Soho</div><div class="stat-l">Málaga</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TRIPADVISOR -->
+<section id="reviews">
+  <div class="c">
+    <div class="reviews-inner r">
+      <span class="label">Trusted by visitors</span>
+      <h2 class="display">Loved in Málaga.</h2>
+      <p>"Sentir Café quiere que tengas una experiencia única en tu visita a Málaga, en tus mañanas y tus tardes por el Soho, visítanos. Te esperamos!"</p>
+      <div class="ta-card">
+        <div class="ta-owl" aria-hidden="true">🦉</div>
+        <div class="ta-info">
+          <div class="ta-name">SentirCafé &mdash; Málaga</div>
+          <div class="ta-stars" aria-label="4 out of 5 stars on TripAdvisor">
+            <span class="ta-star"></span><span class="ta-star"></span><span class="ta-star"></span><span class="ta-star"></span>
+          </div>
+          <p class="ta-sub">
+            Listed on TripAdvisor under Málaga Coffee &amp; Tea &mdash; Café de especialidad · Brunch · Desayunos · Soho Málaga.<br/>
+            <a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d26359825-Reviews-Sentir_Cafe-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener">Read all reviews on TripAdvisor ↗</a>
+          </p>
+        </div>
+      </div>
+      <div class="ta-actions">
+        <a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d26359825-Reviews-Sentir_Cafe-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" class="btn btn-ta">Read Reviews on TripAdvisor</a>
+        <a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d26359825-Reviews-Sentir_Cafe-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" class="btn btn-outline">Rate SentirCafé</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="c">
+    <div class="loc-grid">
+      <div class="r">
+        <span class="label">Find Us</span>
+        <h2 class="display" style="font-size:clamp(2rem,4vw,3.2rem); margin-top:.7rem; margin-bottom:2rem">Come say<br/><em>hola.</em></h2>
+        <div class="iblock">
+          <div class="ilabel">Address</div>
+          <div class="ival">Calle Trinidad Grund, 10<br/>29001 Málaga, España</div>
+        </div>
+        <div class="iblock">
+          <div class="ilabel">Opening Hours</div>
+          <div class="ival">Monday – Saturday &nbsp; 9:30 – 18:00<br/>Sunday &nbsp; 9:30 – 15:00</div>
+        </div>
+        <div class="iblock">
+          <div class="ilabel">Phone</div>
+          <div class="ival"><a href="tel:+34624339551">+34 624 33 95 51</a></div>
+        </div>
+        <div class="iblock">
+          <div class="ilabel">Email</div>
+          <div class="ival"><a href="mailto:sentircafespain@gmail.com">sentircafespain@gmail.com</a></div>
+        </div>
+        <div class="loc-btns">
+          <a href="https://maps.app.goo.gl/bc4kPdyZYXy6krmS9" target="_blank" rel="noopener" class="btn btn-dark">Open in Google Maps</a>
+          <a href="https://www.instagram.com/sentircafe.es" target="_blank" rel="noopener" class="btn btn-outline">Instagram @sentircafe.es</a>
+          <a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d26359825-Reviews-Sentir_Cafe-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" class="btn btn-ta">TripAdvisor</a>
+          <a href="https://www.facebook.com/people/Sentir-Caf%C3%A9/61553522854296/" target="_blank" rel="noopener" class="btn btn-outline">Facebook</a>
+        </div>
+      </div>
+      <div class="map-wrap r">
+        <iframe title="SentirCafé on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1598!2d-4.4258!3d36.7187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd72f745ef2dc1af%3A0x4e6c9f5d32f42fcb!2sCalle+Trinidad+Grund%2C+10%2C+29001+M%C3%A1laga!5e0!3m2!1sen!2ses!4v1716000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- NEWSLETTER -->
+<div class="nl">
+  <div class="c">
+    <span class="label">Stay in the loop</span>
+    <h2 class="display">Weekly specials<br/><em>&amp; seasonal menus.</em></h2>
+    <p>No spam. Just good coffee news from Málaga.</p>
+    <form class="nl-form" onsubmit="nlOk(event)">
+      <input class="nl-input" type="email" placeholder="your@email.com" required aria-label="Email address"/>
+      <button type="submit" class="nl-btn">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="c">
+    <div class="foot-grid">
+      <div class="fc">
+        <div class="fbrand">SentirCafé</div>
+        <p class="ftag">Specialty coffee, homemade brunch, tapas &amp; cocktails in the Soho of Málaga. Sentir Coffee Store SL.</p>
+        <div class="socs">
+          <a href="https://www.instagram.com/sentircafe.es" target="_blank" rel="noopener" class="soc" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/people/Sentir-Caf%C3%A9/61553522854296/" target="_blank" rel="noopener" class="soc" aria-label="Facebook">FB</a>
+          <a href="https://www.tripadvisor.es/Restaurant_Review-g187438-d26359825-Reviews-Sentir_Cafe-Malaga_Costa_del_Sol_Province_of_Malaga_Andalucia.html" target="_blank" rel="noopener" class="soc" aria-label="TripAdvisor">TA</a>
+        </div>
+      </div>
+      <div class="fc">
+        <h3 class="fttl">Explore</h3>
+        <ul>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#night">Evening</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h3 class="fttl">Hours</h3>
+        <div class="hr"><span>Mon – Sat</span><span>9:30–18:00</span></div>
+        <div class="hr"><span>Sunday</span><span>9:30–15:00</span></div>
+        <div style="margin-top:.8rem; font-size:.7rem; color:rgba(255,255,255,.25); line-height:1.6">Evening tapas &amp; cocktails<br/>Mon–Sat from 18:00 (confirm with owner)</div>
+      </div>
+      <div class="fc">
+        <h3 class="fttl">Contact</h3>
+        <p style="font-size:.8rem; line-height:1.85">Calle Trinidad Grund, 10<br/>29001 Málaga, España<br/><br/><a href="tel:+34624339551" style="color:var(--copper)">+34 624 33 95 51</a><br/><a href="mailto:sentircafespain@gmail.com" style="color:var(--copper); font-size:.76rem">sentircafespain@gmail.com</a></p>
+        <br/>
+        <a href="https://maps.app.goo.gl/bc4kPdyZYXy6krmS9" target="_blank" rel="noopener" style="font-size:.76rem; color:var(--copper)">Open in Google Maps</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© 2026 SentirCafé · Sentir Coffee Store SL · Calle Trinidad Grund 10, Málaga</span>
+      <span style="display:flex; gap:1.3rem">
+        <a href="https://sentircafe.com/aviso-legal" target="_blank" rel="noopener">Aviso Legal</a>
+        <a href="https://sentircafe.com/politica-de-privacidad" target="_blank" rel="noopener">Privacidad</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<button id="bTop" aria-label="Back to top">↑</button>
+
+<div class="lb" id="lb">
+  <button class="lb-x" id="lbX">✕</button>
+  <button class="lb-btn" id="lbPrev">‹</button>
+  <img id="lbImg" src="" alt=""/>
+  <button class="lb-btn" id="lbNext">›</button>
+</div>
+
+<script>
+  const nav  = document.getElementById('nav');
+  const bTop = document.getElementById('bTop');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 55);
+    bTop.classList.toggle('show', window.scrollY > 480);
+  }, { passive: true });
+  bTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  const ham = document.getElementById('ham');
+  const dr  = document.getElementById('drawer');
+  const dX  = document.getElementById('dX');
+  ham.addEventListener('click', () => { dr.classList.add('open'); document.body.style.overflow = 'hidden'; });
+  dX.addEventListener('click',  () => { dr.classList.remove('open'); document.body.style.overflow = ''; });
+  dr.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { dr.classList.remove('open'); document.body.style.overflow = ''; }));
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      initReveal();
+    });
+  });
+
+  function initReveal() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('on'), i * 65);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    document.querySelectorAll('.r:not(.on)').forEach(el => obs.observe(el));
+  }
+  initReveal();
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 66, behavior: 'smooth' }); }
+    });
+  });
+
+  const gImgs = Array.from(document.querySelectorAll('.gi img'));
+  const lb    = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  let   lbIdx = 0;
+  function openLb(i) { lbIdx = i; lbImg.src = gImgs[i].src; lbImg.alt = gImgs[i].alt; lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  gImgs.forEach((img, i) => img.parentElement.addEventListener('click', () => openLb(i)));
+  document.getElementById('lbX').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', () => openLb((lbIdx - 1 + gImgs.length) % gImgs.length));
+  document.getElementById('lbNext').addEventListener('click', () => openLb((lbIdx + 1) % gImgs.length));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft')  document.getElementById('lbPrev').click();
+    if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+  });
+
+  function nlOk(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.nl-btn');
+    const inp = e.target.querySelector('.nl-input');
+    btn.textContent = 'Thank you'; btn.style.background = '#4a7a3a';
+    inp.value = ''; inp.placeholder = "You're on the list!";
+    setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; inp.placeholder = 'your@email.com'; }, 4000);
+  }
+</script>
+</body>
+</html>
